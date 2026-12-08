@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma cartinha para você</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow:hidden;font-family:'Dancing Script',cursive;background:radial-gradient(circle at 50% 60%,#8e1448,#3b0a2e 55%,#170417)}
+.ceu i{position:fixed;bottom:-50px;left:var(--x);font-size:var(--s);color:var(--c);font-style:normal;text-shadow:0 0 12px var(--c);animation:subir var(--d) linear var(--a) infinite;pointer-events:none}
+@keyframes subir{50%{transform:translate(var(--w),-55vh) rotate(25deg)}100%{transform:translate(0,-115vh) rotate(-25deg);opacity:0}}
+#abrir{position:absolute;opacity:0}
+main{height:100vh;display:grid;place-items:center;position:relative}
+h1{position:absolute;top:7%;width:100%;text-align:center;color:#ffe3ec;font-size:clamp(1.8rem,7vw,3.2rem);text-shadow:0 0 20px #ff4d7d}
+.envelope{position:relative;width:min(340px,88vw);height:220px;margin-top:100px;cursor:pointer;animation:flutuar 3s ease-in-out infinite;filter:drop-shadow(0 20px 25px #0008)}
+@keyframes flutuar{50%{translate:0 -14px;rotate:1.5deg}}
+.fundo,.frente,.aba{position:absolute;inset:0}
+.fundo{background:#a80f3f;border-radius:8px}
+.frente{background:#e8386a;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3;border-radius:8px}
+.aba{height:60%;background:#ff5c87;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .7s,z-index 0s .35s}
+.selo{position:absolute;left:50%;top:55%;translate:-50% -50%;z-index:5;font-size:64px;color:#ffd166;animation:bater 1.1s infinite;transition:opacity .3s}
+@keyframes bater{15%,45%{scale:1.3}30%{scale:1}}
+.carta{position:absolute;left:5%;width:90%;top:10px;height:195px;overflow:hidden;z-index:2;background:#fff6f0;color:#6d0f33;border-radius:8px;padding:20px;text-align:center;font-size:1.3rem;line-height:1.5;transition:top .6s,height .6s,transform .6s}
+.carta h2{font-size:1.9rem;margin-bottom:8px}
+.carta p{margin-bottom:10px;opacity:0;translate:0 15px;transition:.8s}
+.fechar{display:block;margin-top:8px;font-size:1rem;opacity:.7}
+.dica{position:absolute;bottom:6%;color:#ffc2d1;font-size:1.4rem;animation:piscar 1.5s infinite alternate}
+@keyframes piscar{to{opacity:.3}}
+#abrir:checked~main .aba{transform:rotateX(180deg);z-index:1}
+#abrir:checked~main .selo,#abrir:checked~main .dica,#abrir:checked~main h1{opacity:0;pointer-events:none}
+#abrir:checked~main .envelope{animation:none;cursor:default}
+#abrir:checked~main .carta{top:-260px;height:min(440px,85vh);z-index:6;overflow-y:auto;transform:scale(1.04);transition:top .8s .6s,height .8s .6s,transform .8s .6s,z-index 0s .9s}
+#abrir:checked~main .carta p{opacity:1;translate:0}
+#abrir:checked~main .carta p:nth-of-type(1){transition-delay:1.4s}
+#abrir:checked~main .carta p:nth-of-type(2){transition-delay:2.4s}
+#abrir:checked~main .carta p:nth-of-type(3){transition-delay:3.4s}
+.explosao b{position:absolute;left:50%;top:50%;color:#ff6b95;font-size:30px;opacity:0;pointer-events:none}
+#abrir:checked~main .explosao b{animation:explodir 2s ease-out var(--t) 3}
+@keyframes explodir{0%{opacity:1;transform:rotate(var(--g)) translateY(0)}100%{opacity:0;transform:rotate(var(--g)) translateY(-48vmax) scale(2)}}
+#abrir:focus-visible~main .envelope{outline:3px dashed #ffd166;outline-offset:8px}
+@media (max-height:600px){#abrir:checked~main .carta{top:-190px;height:85vh}}
+.carta{font-size:1.2rem}
+#abrir:checked~main .carta p:nth-of-type(4){transition-delay:4.4s}
+#abrir:checked~main .carta p:nth-of-type(5){transition-delay:5.4s}
+</style>
+</head>
+<body>
+<div class="ceu" aria-hidden="true"><i style="--x:41%;--s:16px;--d:13s;--a:-1s;--w:-62px;--c:#ffd166">♥</i><i style="--x:12%;--s:23px;--d:16s;--a:-1s;--w:49px;--c:#ff8fab">♥</i><i style="--x:4%;--s:14px;--d:13s;--a:-13s;--w:-63px;--c:#ff8fab">♥</i><i style="--x:11%;--s:29px;--d:13s;--a:-1s;--w:64px;--c:#ff4d7d">♥</i><i style="--x:28%;--s:32px;--d:16s;--a:-1s;--w:67px;--c:#ffd166">♥</i><i style="--x:50%;--s:13px;--d:10s;--a:-1s;--w:62px;--c:#ff8fab">♥</i><i style="--x:37%;--s:25px;--d:9s;--a:-3s;--w:66px;--c:#ffc2d1">♥</i><i style="--x:71%;--s:38px;--d:9s;--a:-3s;--w:68px;--c:#ffd166">♥</i><i style="--x:81%;--s:18px;--d:12s;--a:-3s;--w:60px;--c:#ff4d7d">♥</i><i style="--x:72%;--s:13px;--d:16s;--a:-6s;--w:47px;--c:#ffd166">♥</i><i style="--x:54%;--s:36px;--d:12s;--a:-14s;--w:69px;--c:#e5103f">♥</i><i style="--x:46%;--s:21px;--d:10s;--a:-5s;--w:-18px;--c:#ff4d7d">♥</i><i style="--x:73%;--s:21px;--d:15s;--a:-15s;--w:7px;--c:#e5103f">♥</i><i style="--x:36%;--s:31px;--d:8s;--a:-3s;--w:51px;--c:#e5103f">♥</i><i style="--x:21%;--s:36px;--d:12s;--a:-4s;--w:45px;--c:#e5103f">♥</i><i style="--x:5%;--s:33px;--d:8s;--a:-10s;--w:7px;--c:#ffc2d1">♥</i><i style="--x:76%;--s:27px;--d:16s;--a:-14s;--w:-63px;--c:#ff4d7d">♥</i><i style="--x:34%;--s:27px;--d:8s;--a:-1s;--w:-1px;--c:#ffd166">♥</i><i style="--x:87%;--s:38px;--d:14s;--a:-9s;--w:18px;--c:#ffc2d1">♥</i><i style="--x:2%;--s:26px;--d:12s;--a:-5s;--w:76px;--c:#ff4d7d">♥</i><i style="--x:63%;--s:13px;--d:10s;--a:-9s;--w:-47px;--c:#ff8fab">♥</i><i style="--x:50%;--s:24px;--d:14s;--a:-2s;--w:-38px;--c:#e5103f">♥</i><i style="--x:51%;--s:29px;--d:11s;--a:-4s;--w:30px;--c:#ffd166">♥</i><i style="--x:35%;--s:34px;--d:13s;--a:-11s;--w:17px;--c:#ff8fab">♥</i><i style="--x:19%;--s:14px;--d:9s;--a:-4s;--w:-21px;--c:#ff8fab">♥</i><i style="--x:1%;--s:27px;--d:16s;--a:-5s;--w:-13px;--c:#ffc2d1">♥</i><i style="--x:0%;--s:16px;--d:13s;--a:-11s;--w:76px;--c:#ffd166">♥</i><i style="--x:40%;--s:16px;--d:15s;--a:-1s;--w:36px;--c:#ffd166">♥</i><i style="--x:50%;--s:24px;--d:13s;--a:-12s;--w:-54px;--c:#e5103f">♥</i><i style="--x:81%;--s:24px;--d:7s;--a:-6s;--w:-63px;--c:#ff8fab">♥</i><i style="--x:56%;--s:17px;--d:8s;--a:-10s;--w:73px;--c:#ff4d7d">♥</i><i style="--x:13%;--s:12px;--d:16s;--a:-4s;--w:57px;--c:#ff4d7d">♥</i><i style="--x:46%;--s:31px;--d:7s;--a:-2s;--w:-27px;--c:#ffd166">♥</i><i style="--x:48%;--s:16px;--d:11s;--a:-11s;--w:74px;--c:#ffc2d1">♥</i><i style="--x:60%;--s:15px;--d:8s;--a:-15s;--w:39px;--c:#e5103f">♥</i><i style="--x:61%;--s:21px;--d:8s;--a:-4s;--w:-54px;--c:#ffc2d1">♥</i><i style="--x:94%;--s:20px;--d:14s;--a:-5s;--w:52px;--c:#ff4d7d">♥</i><i style="--x:26%;--s:28px;--d:12s;--a:-4s;--w:59px;--c:#ff4d7d">♥</i><i style="--x:97%;--s:28px;--d:11s;--a:-2s;--w:-14px;--c:#ffd166">♥</i><i style="--x:46%;--s:17px;--d:12s;--a:-7s;--w:56px;--c:#ffd166">♥</i><i style="--x:64%;--s:22px;--d:10s;--a:-6s;--w:-19px;--c:#e5103f">♥</i><i style="--x:94%;--s:37px;--d:10s;--a:-6s;--w:52px;--c:#e5103f">♥</i><i style="--x:45%;--s:35px;--d:7s;--a:-0s;--w:-9px;--c:#e5103f">♥</i><i style="--x:33%;--s:18px;--d:16s;--a:-11s;--w:34px;--c:#ffc2d1">♥</i><i style="--x:46%;--s:14px;--d:10s;--a:-3s;--w:-22px;--c:#e5103f">♥</i><i style="--x:25%;--s:22px;--d:10s;--a:-15s;--w:79px;--c:#ffd166">♥</i><i style="--x:0%;--s:27px;--d:12s;--a:-2s;--w:-50px;--c:#e5103f">♥</i><i style="--x:91%;--s:36px;--d:10s;--a:-15s;--w:-35px;--c:#e5103f">♥</i><i style="--x:81%;--s:22px;--d:8s;--a:-12s;--w:38px;--c:#e5103f">♥</i><i style="--x:95%;--s:14px;--d:9s;--a:-5s;--w:-48px;--c:#ff4d7d">♥</i><i style="--x:19%;--s:30px;--d:14s;--a:-4s;--w:76px;--c:#ffd166">♥</i><i style="--x:60%;--s:33px;--d:12s;--a:-4s;--w:60px;--c:#ffd166">♥</i><i style="--x:16%;--s:12px;--d:7s;--a:-3s;--w:54px;--c:#ff8fab">♥</i><i style="--x:55%;--s:18px;--d:10s;--a:-0s;--w:-16px;--c:#ff8fab">♥</i><i style="--x:37%;--s:28px;--d:10s;--a:-10s;--w:-14px;--c:#ffd166">♥</i></div>
+<input type="checkbox" id="abrir">
+<main>
+  <h1>Chegou uma carta para você</h1>
+  <label class="envelope" for="abrir">
+    <div class="fundo"></div>
+    <div class="carta">
+      <!-- EDITE O TEXTO AQUI -->
+      <h2>Cleiton,</h2>
+      <p>Se eu pudesse medir o tamanho do meu amor por você, nem todas as galáxias do universo seriam suficientes para representar sua imensidão. ❤️</p>
+      <p>Meu amor por você ultrapassa a velocidade da luz, atravessa nebulosas, percorre bilhões de estrelas e continua crescendo a cada segundo. Se cada estrela no céu fosse uma declaração de amor, ainda assim não seriam suficientes para expressar tudo o que sinto por você.</p>
+      <p>Você é meu universo particular, minha constelação favorita, a gravidade que mantém meu mundo em órbita e o brilho que ilumina até os meus dias mais escuros.</p>
+      <p>E se um dia o universo chegar ao fim, quero que saiba que meu amor por você terá sido uma das coisas mais infinitas que já existiram.</p>
+      <p>Eu te amo, Cleiton. De uma eternidade à outra, de galáxia em galáxia, infinitamente além do infinito. 🌌❤️</p>
+      <h2>Com todo meu amor,<br>Izabelly</h2>
+      <span class="fechar">toque para fechar</span>
+    </div>
+    <div class="frente"></div>
+    <div class="aba"></div>
+    <div class="selo">♥</div>
+  </label>
+  <div class="explosao" aria-hidden="true"><b style="--g:0deg;--t:0.0s">♥</b><b style="--g:20deg;--t:0.25s">♥</b><b style="--g:40deg;--t:0.5s">♥</b><b style="--g:60deg;--t:0.0s">♥</b><b style="--g:80deg;--t:0.25s">♥</b><b style="--g:100deg;--t:0.5s">♥</b><b style="--g:120deg;--t:0.0s">♥</b><b style="--g:140deg;--t:0.25s">♥</b><b style="--g:160deg;--t:0.5s">♥</b><b style="--g:180deg;--t:0.0s">♥</b><b style="--g:200deg;--t:0.25s">♥</b><b style="--g:220deg;--t:0.5s">♥</b><b style="--g:240deg;--t:0.0s">♥</b><b style="--g:260deg;--t:0.25s">♥</b><b style="--g:280deg;--t:0.5s">♥</b><b style="--g:300deg;--t:0.0s">♥</b><b style="--g:320deg;--t:0.25s">♥</b><b style="--g:340deg;--t:0.5s">♥</b></div>
+  <div class="dica">toque no envelope</div>
+</main>
+</body>
+</html>
